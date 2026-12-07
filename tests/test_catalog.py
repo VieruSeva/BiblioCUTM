@@ -25,7 +25,7 @@ class CatalogValidationTests(unittest.TestCase):
     def test_required_fields_reject_empty_or_whitespace(self):
         initial = dict(self.library.books)
         for field in ("inventory_id", "title", "author", "category"):
-            for value in ("", "   ", None):
+            for value in ("", "   ", None, 123):
                 with self.subTest(field=field, value=value):
                     data = dict(inventory_id="B4", title="Carte", author="Autor", category="IT")
                     data[field] = value

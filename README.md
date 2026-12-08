@@ -1,25 +1,23 @@
 # BiblioCUTM
 
-Prototip educațional pentru laboratorul 2 AMPS, pe baza proiectului din laboratorul 1.
-Obiectivul laboratorului este gestionarea versiunilor cu Git și GitHub.
-Acest prototip Python rulează local, cu date în memorie. Nu reprezintă MVP-ul web complet.
+Prototip educațional Python pentru gestionarea catalogului, rezervărilor și împrumuturilor unei biblioteci. Datele sunt păstrate în memorie; nu este o aplicație web completă.
 
-## Run
+## Instalare și rulare
 
-Python 3.10 sau mai nou. Nu sunt necesare biblioteci externe.
+Este necesar Python 3.10+ și acces la baza de date de fusuri orare IANA (pe sistemele fără aceasta se instalează `tzdata`).
 
 ```sh
+git clone https://github.com/VieruSeva/BiblioCUTM.git
+cd BiblioCUTM
+python3 --version
 python3 -m bibliocutm.demo
 python3 -m unittest discover -s tests -v
 ```
 
-## Project scope
+## Scenariu de prezentare
 
-Catalog, rezervări de 48 de ore, împrumuturi de 14 zile, limita de 3 angajamente,
-returnări, raport CSV și verificarea rolurilor sunt demonstrate prin funcții locale.
-Autentificarea, stocarea persistentă, interfața web și controlul concurenței
-rămân componente ale proiectului specificat în laboratorul 1.
+Demonstrația creează un cititor și o carte, efectuează o căutare, rezervă cartea, transformă rezervarea în împrumut, exportă raportul CSV și returnează cartea. Istoricul cititorului include atât împrumuturile active, cât și pe cele returnate, în ordine cronologică.
 
-## Reader history
+Reguli: rezervare de 48 de ore, împrumut de 14 zile, maximum trei angajamente active; cititorii inactivi sau cu întârzieri nu pot efectua noi angajamente. Rolurile sunt verificate prin funcții locale. Funcția `active_loans_csv(library, now, overdue_only=True)` exportă numai împrumuturi active cu termen depășit. La termenul exact, împrumutul nu este încă întârziat.
 
-Istoricul unui cititor este disponibil prin funcția reader_history.
+Autentificarea web, interfața, baza de date persistentă și controlul concurenței nu sunt implementate în acest prototip.

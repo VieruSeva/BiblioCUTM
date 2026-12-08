@@ -35,6 +35,17 @@ class OverdueReportTests(unittest.TestCase):
         self.assertEqual(active_loans_csv(Library(), self.now, True).strip(),
                          'loan_id,reader_id,inventory_id,due_at,overdue')
 
+    def test_default_flags_are_correct(self):
+        flags = {row['loan_id']: row['overdue'] for row in self.rows(self.now)}
+        self.assertEqual(flags, {'late': 'True', 'exact': 'False', 'future': 'False'})
+
+    def test_export_does_not_mutate_loan_records(self):
+        from copy import deepcopy
+        before = deepcopy(self.library.loans)
+        self.rows(self.now, overdue_only=True)
+        self.rows(self.now)
+        self.assertEqual(self.library.loans, before)
+
 
 if __name__ == '__main__':
     unittest.main()
